@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dakwah Studio — Studio Konten Islami Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0B4232;
+      --on-primary: #FBF8F1;
+      --primary-container: #D3E7DD;
+      --on-primary-container: #06291F;
+      --secondary: #9E7427;
+      --secondary-container: #F4E4BF;
+      --on-secondary-container: #3B2806;
+      --tertiary: #8C533D;
+      --tertiary-container: #F7DED4;
+      --on-tertiary-container: #3A1A0E;
+      --bg: #FAF7F1;
+      --surface: #FFFDF8;
+      --surface-low: #F5F1E8;
+      --surface-mid: #EEE8DC;
+      --on-surface: #1A201D;
+      --muted: #555E5A;
+      --outline: #CBC2B1;
+      --outline-var: #E3DCCB;
+      --error: #A6322E;
+      --error-container: #F9DDDC;
+      --on-error-container: #410E0B;
+      --shadow: 0 8px 24px rgba(11, 66, 50, 0.06);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+    [data-theme="dark"] {
+      --primary: #82D5B6;
+      --on-primary: #043024;
+      --primary-container: #144E3D;
+      --on-primary-container: #D3E7DD;
+      --secondary: #E6C37A;
+      --secondary-container: #573E0E;
+      --on-secondary-container: #F9E9C6;
+      --tertiary: #E9B5A0;
+      --tertiary-container: #663522;
+      --on-tertiary-container: #FBE2D7;
+      --bg: #0E1614;
+      --surface: #131D1A;
+      --surface-low: #182420;
+      --surface-mid: #1E2D28;
+      --on-surface: #ECEAE3;
+      --muted: #B5BEB9;
+      --outline: #4A5651;
+      --outline-var: #2E3A36;
+      --error: #F2B8B5;
+      --error-container: #5C1D1A;
+      --on-error-container: #F9DDDC;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--on-surface);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .serif {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* App Shell */
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--outline-var);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #073C2A;
+      color: #E6C37A;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 20px;
+      border: 1px solid rgba(230, 195, 122, 0.35);
+    }
+    .brand-title { font-size: 19px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    /* Desktop Tab Nav */
+    .desktop-tabs {
+      display: none;
+      gap: 6px;
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      width: 100%;
+    }
+    .tab-btn {
+      flex: 1;
+      border: 1px solid var(--outline-var);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font: 600 14px "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--on-surface); }
+    .tab-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    main {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 96px;
+      flex: 1;
+    }
+    .tab-panel { display: none; flex-direction: column; gap: 18px; }
+    .tab-panel.active { display: flex; }
+
+    /* Bottom nav for mobile */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-top: 1px solid var(--outline-var);
+      display: flex;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      gap: 4px;
+    }
+    .bnav-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 4px;
+      border-radius: 14px;
+      font: 600 12px "Plus Jakarta Sans", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .bnav-btn .ico { font-size: 18px; padding: 3px 14px; border-radius: 999px; transition: background 0.18s; }
+    .bnav-btn.active { color: var(--primary); }
+    .bnav-btn.active .ico { background: var(--primary-container); color: var(--on-primary-container); }
+
+    @media (min-width: 720px) {
+      .desktop-tabs { display: flex; }
+      .bottom-nav { display: none; }
+      main { padding: 20px 20px 48px; }
+    }
+
+    /* Cards & Hero */
+    .hero {
+      border-radius: 26px;
+      padding: 26px 24px;
+      color: #FBF8F1;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(230, 195, 122, 0.25), transparent 45%),
+        linear-gradient(125deg, #06291F 0%, #0B4232 58%, #155B45 100%);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(230, 195, 122, 0.28);
+    }
+    .hero.visual-hero {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(230, 195, 122, 0.28), transparent 42%),
+        linear-gradient(135deg, #0E2B24 0%, #1F4E42 52%, #425A48 100%);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(230, 195, 122, 0.2);
+      color: #F6DFAB;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; margin-bottom: 6px; }
+    .hero p { font-size: 14px; color: #E7E2D5; max-width: 60ch; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--outline-var);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .section-title { font-size: 15px; font-weight: 700; color: var(--on-surface); }
+    .section-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Inputs & Chips */
+    textarea, input[type="text"], input[type="password"], select {
+      width: 100%;
+      background: var(--surface-low);
+      border: 1.5px solid var(--outline-var);
+      border-radius: var(--radius-md);
+      color: var(--on-surface);
+      padding: 13px 14px;
+      font: 400 14.5px/1.5 "Plus Jakarta Sans", sans-serif;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+    textarea:focus, input:focus, select:focus { border-color: var(--primary); }
+    textarea { resize: vertical; min-height: 82px; }
+    .field-error { color: var(--error); font-size: 12.5px; font-weight: 500; margin-top: -8px; display: none; }
+    .field-error.show { display: block; }
+
+    .chips-scroll {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      border: 1px solid var(--outline-var);
+      background: var(--surface-low);
+      color: var(--on-surface);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font: 500 13px "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: var(--primary); }
+    .chip.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .chip.accent.active {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-color: var(--secondary);
+    }
+    .chip.soft {
+      font-size: 12px;
+      padding: 7px 11px;
+    }
+
+    /* Framework Grid */
+    .fw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .fw-card {
+      text-align: left;
+      border: 1px solid var(--outline-var);
+      background: var(--surface-low);
+      color: var(--on-surface);
+      border-radius: 14px;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .fw-card:hover { border-color: var(--primary); }
+    .fw-card.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .fw-name { font-weight: 700; font-size: 13.5px; margin-bottom: 2px; }
+    .fw-desc { font-size: 11.5px; opacity: 0.82; line-height: 1.3; }
+
+    .ratio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .ratio-btn {
+      border: 1px solid var(--outline-var);
+      background: var(--surface-low);
+      color: var(--on-surface);
+      padding: 10px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .ratio-btn.active {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-color: var(--secondary);
+    }
+    .ratio-btn strong { display: block; font-size: 14px; }
+    .ratio-btn span { font-size: 11px; opacity: 0.82; }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 14px 20px;
+      border-radius: 15px;
+      font: 700 14.5px "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.15s, transform 0.08s;
+      min-height: 50px;
+    }
+    .btn-primary:hover { opacity: 0.94; }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-outline, .icon-btn {
+      border: 1px solid var(--outline-var);
+      background: var(--surface);
+      color: var(--on-surface);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font: 600 13px "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+    }
+    .icon-btn { padding: 8px 11px; }
+    .btn-outline:hover, .icon-btn:hover { border-color: var(--primary); }
+    .btn-ghost {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font: 700 13.5px "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    .btn-ghost:hover { background: var(--primary-container); }
+    .btn-danger {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font: 600 13px "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+    }
+
+    /* Badges & Status */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge.accent { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .badge.ter { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .badge.warn { background: var(--error-container); color: var(--on-error-container); }
+
+    .result-box { display: flex; flex-direction: column; gap: 14px; }
+    .idea-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .idea-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--primary); color: var(--on-primary);
+      display: grid; place-items: center; font-weight: 700; font-size: 13px;
+    }
+    .quote-box {
+      background: var(--surface-low);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--secondary);
+    }
+    .quote-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; color: var(--secondary); margin-bottom: 4px; text-transform: uppercase; }
+    .mono-box {
+      background: var(--surface-low);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .mono-box.neg {
+      background: color-mix(in srgb, var(--tertiary-container) 55%, var(--surface));
+    }
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+    .loading-card, .empty-card, .error-card {
+      border-radius: var(--radius-lg);
+      padding: 26px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .loading-card, .empty-card {
+      background: var(--surface-low);
+      border: 1px dashed var(--outline);
+    }
+    .error-card {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      text-align: left;
+      align-items: flex-start;
+    }
+    .spinner {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 3px solid var(--outline-var);
+      border-top-color: var(--primary);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .slide-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+    .script-banner {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .script-banner .btn-outline {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.22);
+      color: var(--on-primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 86px;
+      transform: translateX(-50%) translateY(20px);
+      background: #1A201D;
+      color: #FBF8F1;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 60;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (min-width: 720px) { .toast { bottom: 28px; } }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 25, 19, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--outline-var);
+      border-radius: 24px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .label { font-size: 12.5px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 5px; }
+    .helper { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .helper a { color: var(--primary); font-weight: 600; }
+    .divider { height: 1px; background: var(--outline-var); width: 100%; }
+    .draft-body { white-space: pre-wrap; line-height: 1.6; font-size: 14px; background: var(--surface-low); padding: 14px; border-radius: 14px; }
+    .key-status { font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-lockup">
+          <div class="brand-logo" aria-hidden="true">✦</div>
+          <div style="min-width:0">
+            <div class="brand-title serif" id="headerStudioName">Dakwah Studio</div>
+            <div class="brand-sub" id="headerHandle">@namakonten.id • Versi Web</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="apiSettingsBtn" type="button" title="Pengaturan API Key Gemini">
+            <span id="apiKeyDot">🔑</span> <span class="key-status" id="apiKeyLabel">API Key</span>
+          </button>
+          <button class="icon-btn" id="themeToggleBtn" type="button" title="Ganti Tema Terang/Gelap">◐</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="desktop-tabs" aria-label="Navigasi Studio">
+      <button class="tab-btn active" data-tab="idea" type="button">✨ Ide Generator</button>
+      <button class="tab-btn" data-tab="script" type="button">📝 Copywriter Narasi</button>
+      <button class="tab-btn" data-tab="visual" type="button">🖼 Visual Studio</button>
+      <button class="tab-btn" data-tab="library" type="button">🔖 Pustaka & Brand Kit</button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: IDE GENERATOR -->
+      <section class="tab-panel active" id="panel-idea">
+        <div class="hero">
+          <span class="hero-badge" id="heroBrandBadge">Dakwah Studio</span>
+          <h1>Ide Generator Dakwah</h1>
+          <p>Gali puluhan sudut pandang konten storytelling, momentum kalender Hijriyah, dan bantahan miskonsepsi siap produksi.</p>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="section-title">Topik atau Kebutuhan Audiens</div>
+            <div class="section-sub">Contoh: ketenangan hati saat rezeki seret, adab bertetangga, persiapan Ramadhan</div>
+          </div>
+          <textarea id="ideaTopic" placeholder="Tulis topik dakwah Anda di sini..."></textarea>
+          <div class="field-error" id="ideaError">Tulis topik atau pilih pintasan momentum Hijriyah terlebih dahulu.</div>
+
+          <div>
+            <div class="section-title" style="margin-bottom:8px">Sudut Pandang Konten</div>
+            <div class="chips-scroll" id="ideaAngles"></div>
+          </div>
+
+          <div>
+            <div class="section-title" style="margin-bottom:8px">Pintasan Momentum Hijriyah</div>
+            <div class="chips-scroll" id="hijriMoments"></div>
+          </div>
+
+          <button class="btn-primary" id="btnGenIdeas" type="button">✨ Hasilkan 5 Ide Konten</button>
+        </div>
+
+        <div class="result-box" id="ideaResults">
+          <div class="empty-card">
+            <div style="font-size:28px">💡</div>
+            <div class="section-title">Siap meracik ide berikutnya</div>
+            <div class="section-sub">Masukkan topik atau pilih momentum Hijriyah di atas untuk menghasilkan 5 ide lengkap dengan hook slide 1 dan rekomendasi framework.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: COPYWRITER NARASI -->
+      <section class="tab-panel" id="panel-script">
+        <div>
+          <span class="badge accent">15 Framework Copywriting</span>
+          <h1 style="font-size:28px;margin-top:8px">Copywriter Narasi</h1>
+          <p class="section-sub">Ubah satu ide menjadi naskah carousel terstruktur lengkap dengan caption, hashtag & CTA <span id="scriptHandlePreview">@namakonten.id</span>.</p>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="section-title">Topik / Brief Naskah</div>
+          </div>
+          <textarea id="scriptTopic" placeholder="Tempel ide dari tab Ide atau tulis topik baru..."></textarea>
+          <div class="field-error" id="scriptError">Isi topik atau klik 'Jadikan Naskah' dari tab Ide terlebih dahulu.</div>
+
+          <div>
+            <div class="section-title">Pilih Framework (15)</div>
+            <div class="section-sub" style="margin-bottom:8px">Pilih kerangka narasi sesuai tujuan konten Anda</div>
+            <div class="fw-grid" id="frameworkGrid"></div>
+          </div>
+
+          <div class="row" style="justify-content:space-between">
+            <div class="row">
+              <span class="section-title" style="font-size:13.5px">Jumlah Slide:</span>
+              <div class="row" id="slideCountChips"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-title" style="margin-bottom:8px">Gaya Bahasa</div>
+            <div class="chips-scroll" id="scriptToneChips"></div>
+          </div>
+
+          <button class="btn-primary" id="btnGenScript" type="button">📝 Tulis Naskah Carousel</button>
+        </div>
+
+        <div class="result-box" id="scriptResults">
+          <div class="empty-card">
+            <div style="font-size:28px">📄</div>
+            <div class="section-title">Naskah carousel menanti</div>
+            <div class="section-sub">Pilih salah satu dari 15 framework untuk menyusun alur slide dari pembuka hingga CTA penutup sesuai Brand Kit Anda.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: VISUAL STUDIO PROMPTS -->
+      <section class="tab-panel" id="panel-visual">
+        <div class="hero visual-hero">
+          <span class="hero-badge">🛡 Faceless &amp; Sharia-Compliant</span>
+          <h1>Visual Studio Prompts</h1>
+          <p>Hasilkan prompt gambar AI berbahasa Inggris yang presisi, elegan, dan aman syariat tanpa wajah makhluk bernyawa.</p>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="section-title">Konsep Adegan Visual</div>
+            <div class="section-sub">Opsional: tulis adegan spesifik, pilih chip cepat, atau langsung tekan Buat Prompt.</div>
+          </div>
+          <textarea id="visualConcept" placeholder="Opsional: tulis suasana/objek visual, atau langsung tekan Buat Prompt..."></textarea>
+          <div class="chips-scroll" id="visualPresetChips"></div>
+
+          <div>
+            <div class="section-title" style="margin-bottom:8px">Gaya Estetika Faceless</div>
+            <div class="chips-scroll" id="visualStyleChips"></div>
+          </div>
+
+          <div>
+            <div class="section-title" style="margin-bottom:8px">Rasio Aspek</div>
+            <div class="ratio-grid" id="visualRatioGrid"></div>
+          </div>
+
+          <div>
+            <div class="section-title" style="margin-bottom:8px">Suasana Pencahayaan</div>
+            <div class="chips-scroll" id="visualLightChips"></div>
+          </div>
+
+          <button class="btn-primary" id="btnGenVisual" type="button">🖼 Buat Prompt Visual (EN)</button>
+        </div>
+
+        <div class="result-box" id="visualResults">
+          <div class="empty-card">
+            <div style="font-size:28px">🌅</div>
+            <div class="section-title">Prompt siap untuk AI Image Generator</div>
+            <div class="section-sub">Tekan 'Buat Prompt Visual (EN)' atau kirim arahan visual dari salah satu slide naskah carousel Anda.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PUSTAKA & BRAND KIT -->
+      <section class="tab-panel" id="panel-library">
+        <div class="hero">
+          <span class="hero-badge">✓ Brand Kit White-Label</span>
+          <h1 id="libBrandName">Dakwah Studio</h1>
+          <p id="libBrandMeta">@namakonten.id • Hangat &amp; Empati</p>
+          <p id="libBrandTagline" style="margin-top:6px;opacity:0.9">Pengingat harian yang menenangkan hati</p>
+          <div class="row" style="margin-top:16px">
+            <button class="btn-outline" id="btnEditBrandKit" type="button" style="background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.28);color:#FBF8F1">✎ Ubah Identitas Brand &amp; CTA</button>
+            <button class="btn-outline" id="btnExportBackup" type="button" style="background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.22);color:#FBF8F1">⬇ Ekspor JSON</button>
+            <button class="btn-outline" id="btnImportBackup" type="button" style="background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.22);color:#FBF8F1">⬆ Impor JSON</button>
+            <input type="file" id="importFileInput" accept="application/json" hidden />
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="section-title">Pustaka Draf Tersimpan (Browser Lokal)</div>
+            <div class="section-sub">Tersimpan otomatis di perangkat Anda. Gunakan Ekspor JSON untuk memindahkan data antar perangkat.</div>
+          </div>
+          <input type="text" id="librarySearch" placeholder="Cari judul, kategori, atau framework..." />
+          <div class="chips-scroll" id="libraryFilterChips"></div>
+        </div>
+
+        <div class="result-box" id="libraryList"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi Bawah">
+      <button class="bnav-btn active" data-tab="idea" type="button"><span class="ico">✨</span>Ide</button>
+      <button class="bnav-btn" data-tab="script" type="button"><span class="ico">📝</span>Narasi</button>
+      <button class="bnav-btn" data-tab="visual" type="button"><span class="ico">🖼</span>Visual</button>
+      <button class="bnav-btn" data-tab="library" type="button"><span class="ico">🔖</span>Pustaka</button>
+    </nav>
+  </div>
+
+  <!-- MODAL: API KEY SETTINGS -->
+  <div class="modal-backdrop" id="apiModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Pengaturan Gemini API Key</h2>
+        <button class="icon-btn" type="button" data-close="apiModal">✕</button>
+      </div>
+      <p class="helper">
+        Karena ini adalah halaman web statis yang dapat dibagikan langsung, setiap pengguna memasukkan <strong>Gemini API Key</strong> miliknya sendiri. Kunci hanya disimpan di browser ini (<code>localStorage</code>) dan dikirim langsung ke endpoint resmi Google Gemini.
+      </p>
+      <div>
+        <label class="label" for="apiKeyInput">Gemini API Key</label>
+        <input type="password" id="apiKeyInput" placeholder="AIza..." autocomplete="off" />
+      </div>
+      <div>
+        <label class="label" for="modelSelect">Model Gemini</label>
+        <select id="modelSelect">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (Direkomendasikan — Cepat &amp; Lengkap)</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Ultra Cepat &amp; Hemat)</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash (Alternatif Stabil)</option>
+        </select>
+      </div>
+      <p class="helper">
+        Belum punya API Key? Ambil gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.
+      </p>
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn-outline" id="btnClearApiKey" type="button">Hapus Key</button>
+        <button class="btn-primary" id="btnSaveApiKey" type="button" style="width:auto;min-width:150px">Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BRAND KIT -->
+  <div class="modal-backdrop" id="brandModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Kustomisasi Brand Kit</h2>
+        <button class="icon-btn" type="button" data-close="brandModal">✕</button>
+      </div>
+      <p class="helper">Sesuaikan identitas studio ini untuk brand Anda sendiri atau klien pembeli lisensi Anda.</p>
+      <div>
+        <label class="label" for="bkName">Nama Studio / Channel</label>
+        <input type="text" id="bkName" maxlength="60" />
+      </div>
+      <div>
+        <label class="label" for="bkHandle">Handle / Watermark</label>
+        <input type="text" id="bkHandle" maxlength="50" />
+      </div>
+      <div>
+        <label class="label" for="bkTagline">Tagline Singkat</label>
+        <input type="text" id="bkTagline" maxlength="120" />
+      </div>
+      <div>
+        <label class="label" for="bkTone">Gaya Bahasa Default</label>
+        <select id="bkTone"></select>
+      </div>
+      <div>
+        <label class="label" for="bkCta">CTA Penutup Default</label>
+        <textarea id="bkCta" maxlength="200"></textarea>
+      </div>
+      <button class="btn-primary" id="btnSaveBrandKit" type="button">Simpan Brand Kit</button>
+    </div>
+  </div>
+
+  <!-- MODAL: DRAFT DETAIL -->
+  <div class="modal-backdrop" id="draftModal">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="badge" id="dmType">Ide</span>
+        <button class="icon-btn" type="button" data-close="draftModal">✕</button>
+      </div>
+      <h2 id="dmTitle"></h2>
+      <div class="helper" id="dmMeta"></div>
+      <div class="divider"></div>
+      <div class="draft-body" id="dmContent"></div>
+      <div class="row">
+        <button class="btn-outline" id="dmCopy" type="button" style="flex:1">Salin</button>
+        <button class="btn-outline" id="dmShare" type="button" style="flex:1">Bagikan</button>
+        <button class="btn-danger" id="dmDelete" type="button">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEYS = {
+        API_KEY: "dakwah_studio_api_key",
+        MODEL: "dakwah_studio_model",
+        BRAND: "dakwah_studio_brand_kit",
+        DRAFTS: "dakwah_studio_drafts",
+        THEME: "dakwah_studio_theme"
+      };
+
+      const IDEA_ANGLES = [
+        "Storytelling",
+        "Kalender Hijriyah",
+        "Bantahan Miskonsepsi",
+        "Muhasabah Harian",
+        "Fiqih Praktis",
+        "Adab & Keluarga"
+      ];
+
+      const HIJRI_MOMENTS = [
+        "Muhasabah Jumat",
+        "Ramadhan & Sahur",
+        "10 Hari Dzulhijjah",
+        "Tahun Baru Hijriyah",
+        "Puasa Senin-Kamis",
+        "Maulid & Sirah"
+      ];
+
+      const TONES = [
+        { id: "HANGAT", label: "Hangat & Empati", desc: "Nada lembut, hangat, merangkul pembaca tanpa menghakimi" },
+        { id: "TEGAS_ELEGAN", label: "Tegas & Elegan", desc: "Nada tegas namun beradab, padat makna, dan berwibawa" },
+        { id: "STORYTELLING", label: "Storytelling", desc: "Gaya bercerita yang dekat dengan keseharian dan menyentuh emosi" },
+        { id: "ILMIAH_RINGAN", label: "Ilmiah Ringan", desc: "Berbasis hikmah dan dalil yang mudah dipahami masyarakat awam" },
+        { id: "POETIK", label: "Poetik & Teduh", desc: "Kalimat puitis yang menenangkan hati, pendek, dan membekas" }
+      ];
+
+      const FRAMEWORKS = [
+        { id: "PAS", name: "PAS", shortDesc: "Problem - Agitate - Solution" },
+        { id: "AIDA", name: "AIDA", shortDesc: "Attention - Interest - Desire - Action" },
+        { id: "OPEN_LOOP", name: "Open Loop", shortDesc: "Penasaran di awal, jawaban di akhir" },
+        { id: "BAB", name: "BAB", shortDesc: "Before - After - Bridge" },
+        { id: "STORY_REFLEKTIF", name: "Storytelling", shortDesc: "Kisah nyata penuh hikmah & jeda" },
+        { id: "MISKONSEPSI", name: "Mitos vs Fakta", shortDesc: "Luruskan salah paham secara lembut" },
+        { id: "KESALAHAN_UMUM", name: "3 Kesalahan", shortDesc: "Kesalahan umum + cara memperbaiki" },
+        { id: "QA_MUHASABAH", name: "Q&A Muhasabah", shortDesc: "Tanya jawab batin yang relevan" },
+        { id: "SURAT_DIRI", name: "Surat untuk Diri", shortDesc: "Refleksi personal orang pertama" },
+        { id: "LISTICLE_AMALAN", name: "Daftar Amalan", shortDesc: "Poin praktis mudah diamalkan" },
+        { id: "HOOK_KONTRAS", name: "Hook Kontras", shortDesc: "Bandingkan dua kebiasaan berbeda" },
+        { id: "DALIL_APLIKASI", name: "Dalil & Aksi", shortDesc: "Prinsip syariat ke langkah nyata" },
+        { id: "TIMELINE_HIJRIYAH", name: "Momentum Hijriyah", shortDesc: "Kaitkan waktu istimewa & amal" },
+        { id: "DOA_MAKNA", name: "Bedah Doa", shortDesc: "Makna lembut di balik doa pilihan" },
+        { id: "RINGKASAN_KAJIAN", name: "Intisari Ilmu", shortDesc: "Rangkum pesan besar jadi slide" }
+      ];
+
+      const VISUAL_PRESETS = [
+        "Bukit pasir tenang saat fajar",
+        "Lengkungan masjid bermandikan cahaya",
+        "Jurnal terbuka & teh hangat",
+        "Bayangan kisi mashrabiya di dinding",
+        "Lentera kuningan di beranda senja"
+      ];
+
+      const VISUAL_STYLES = [
+        "Arsitektur Islami",
+        "Flat Lay Jurnal & Teh",
+        "Lanskap Alam Tenang",
+        "Geometri Mashrabiya",
+        "Lentera Senja Minimalis",
+        "Editorial Travertine"
+      ];
+
+      const ASPECT_RATIOS = [
+        { id: "4:5", label: "Carousel" },
+        { id: "9:16", label: "Story" },
+        { id: "1:1", label: "Feed" },
+        { id: "16:9", label: "Banner" }
+      ];
+
+      const LIGHTING_MOODS = [
+        "Golden Hour Hangat",
+        "Fajar Lembut Berkabut",
+        "Bayangan Kisi Siang",
+        "Senja Tenang Emerald",
+        "Cahaya Lentera Malam"
+      ];
+
+      const DEFAULT_BRAND = {
+        studioName: "Dakwah Studio",
+        accountHandle: "@namakonten.id",
+        tagline: "Pengingat harian yang menenangkan hati",
+        defaultTone: "HANGAT",
+        defaultCta: "Simpan & bagikan jika bermanfaat. Follow untuk pengingat harian lainnya."
+      };
+
+      const state = {
+        tab: "idea",
+        ideaAngle: IDEA_ANGLES[0],
+        selectedFramework: FRAMEWORKS[0],
+        slideCount: 7,
+        scriptTone: TONES[0],
+        visualStyle: VISUAL_STYLES[0],
+        visualRatio: ASPECT_RATIOS[0].id,
+        visualLighting: LIGHTING_MOODS[0],
+        libraryFilter: "ALL",
+        brand: loadJson(STORAGE_KEYS.BRAND, DEFAULT_BRAND),
+        drafts: loadJson(STORAGE_KEYS.DRAFTS, []),
+        activeDraft: null
+      };
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+      function saveJson(key, val) {
+        localStorage.setItem(key, JSON.stringify(val));
+      }
+      function getApiKey() { return (localStorage.getItem(STORAGE_KEYS.API_KEY) || "").trim(); }
+      function getModel() { return localStorage.getItem(STORAGE_KEYS.MODEL) || "gemini-2.5-flash"; }
+
+      function el(tag, attrs = {}, ...children) {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (k === "className") node.className = v;
+          else if (k === "text") node.textContent = v;
+          else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2).toLowerCase(), v);
+          else if (v !== null && v !== undefined) node.setAttribute(k, v);
+        }
+        for (const c of children) {
+          if (c !== null && c !== undefined) {
+            node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+          }
+        }
+        return node;
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      async function copyText(text, msg = "Disalin ke clipboard.") {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(msg);
+        } catch {
+          const ta = el("textarea", { style: "position:fixed;opacity:0" });
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast(msg);
+        }
+      }
+
+      async function shareText(title, text) {
+        if (navigator.share) {
+          try { await navigator.share({ title, text }); return; } catch {}
+        }
+        await copyText(text, "Teks disalin (fitur berbagi tidak tersedia di browser ini).");
+      }
+
+      function switchTab(tabId) {
+        state.tab = tabId;
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${tabId}`));
+        document.querySelectorAll(".tab-btn, .bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+        if (tabId === "library") renderLibrary();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openModal(id) { document.getElementById(id).classList.add("open"); }
+      function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+      function updateApiStatusUI() {
+        const hasKey = Boolean(getApiKey());
+        document.getElementById("apiKeyDot").textContent = hasKey ? "✓" : "🔑";
+        document.getElementById("apiKeyLabel").textContent = hasKey ? "AI Siap" : "Atur Key";
+      }
+
+      function renderBrandUI() {
+        const b = state.brand;
+        const toneObj = TONES.find(t => t.id === b.defaultTone) || TONES[0];
+        document.getElementById("headerStudioName").textContent = b.studioName;
+        document.getElementById("headerHandle").textContent = `${b.accountHandle} • Versi Web`;
+        document.getElementById("heroBrandBadge").textContent = b.studioName;
+        document.getElementById("scriptHandlePreview").textContent = b.accountHandle;
+        document.getElementById("libBrandName").textContent = b.studioName;
+        document.getElementById("libBrandMeta").textContent = `${b.accountHandle} • ${toneObj.label}`;
+        document.getElementById("libBrandTagline").textContent = b.tagline || "";
+      }
+
+      function renderLoading(container, msg) {
+        container.replaceChildren(
+          el("div", { className: "loading-card" },
+            el("div", { className: "spinner" }),
+            el("div", { className: "section-sub", text: msg })
+          )
+        );
+        container.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function renderError(container, msg, onRetry) {
+        const card = el("div", { className: "error-card" },
+          el("strong", { text: "Gagal memproses permintaan" }),
+          el("div", { style: "font-size:13px", text: msg }),
+          onRetry ? el("button", { className: "btn-outline", type: "button", text: "Coba Lagi", onClick: onRetry }) : null
+        );
+        container.replaceChildren(card);
+        container.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      async function callGeminiJson(prompt, responseSchema) {
+        const apiKey = getApiKey();
+        if (!apiKey) {
+          openModal("apiModal");
+          throw new Error("Masukkan Gemini API Key terlebih dahulu pada menu Pengaturan.");
+        }
+        const model = getModel();
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const body = {
+          system_instruction: {
+            parts: [{
+              text: "Anda adalah direktur kreatif dan copywriter konten dakwah Islam profesional di Indonesia. Tulis dengan adab tinggi, hangat, empatik, bebas ujaran kebencian, jangan mengarang nomor ayat/hadits jika tidak 100% yakin, dan selalu jaga visual 100% faceless (tanpa wajah manusia/makhluk bernyawa) sesuai syariat."
+            }]
+          },
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema
+          }
+        };
+
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `Permintaan AI gagal (HTTP ${res.status}). Periksa API key dan kuota Anda.`);
+        }
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        if (!text.trim()) throw new Error("Respons AI kosong. Silakan coba lagi.");
+        return JSON.parse(text);
+      }
+
+      function saveDraft(draftType, title, category, framework, content, promptSummary = "") {
+        const draft = {
+          id: `d_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          draftType,
+          title: String(title).slice(0, 140),
+          category: String(category).slice(0, 60),
+          framework: String(framework).slice(0, 60),
+          content: String(content).slice(0, 12000),
+          promptSummary: String(promptSummary).slice(0, 400),
+          favorite: false,
+          createdAt: Date.now()
+        };
+        state.drafts.unshift(draft);
+        saveJson(STORAGE_KEYS.DRAFTS, state.drafts);
+        showToast("Tersimpan ke Pustaka.");
+      }
+
+      // --- Tab 1: Ideas ---
+      async function handleGenerateIdeas() {
+        const topicEl = document.getElementById("ideaTopic");
+        const errEl = document.getElementById("ideaError");
+        const topic = topicEl.value.trim();
+        if (!topic) {
+          errEl.classList.add("show");
+          topicEl.focus();
+          return;
+        }
+        errEl.classList.remove("show");
+
+        const container = document.getElementById("ideaResults");
+        const btn = document.getElementById("btnGenIdeas");
+        btn.disabled = true;
+        renderLoading(container, "Menyusun 5 ide konten dakwah yang relevan & menyentuh hati...");
+        try {
+          const tone = TONES.find(t => t.id === state.brand.defaultTone) || TONES[0];
+          const json = await callGeminiJson(
+            `Buatkan tepat 5 ide konten dakwah carousel/poster dalam Bahasa Indonesia.\nTopik: ${topic}\nSudut pandang: ${state.ideaAngle}\nGaya bahasa brand "${state.brand.studioName}": ${tone.label} (${tone.desc}).`,
+            {
+              type: "OBJECT",
+              properties: {
+                ideas: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      title: { type: "STRING" },
+                      angle: { type: "STRING" },
+                      hook: { type: "STRING" },
+                      suggestedFramework: { type: "STRING" },
+                      impactNote: { type: "STRING" }
+                    },
+                    required: ["title", "angle", "hook", "suggestedFramework", "impactNote"]
+                  }
+                }
+              },
+              required: ["ideas"]
+            }
+          );
+
+          const ideas = json.ideas || [];
+          const nodes = [el("div", { className: "section-title", text: `Hasil Ide Siap Pakai (${ideas.length})` })];
+          ideas.forEach((idea, idx) => {
+            const copyVal = `${idea.title}\nHook: ${idea.hook}\nFramework: ${idea.suggestedFramework}\n${idea.impactNote}`;
+            nodes.push(el("div", { className: "card" },
+              el("div", { className: "idea-head" },
+                el("div", { className: "row" },
+                  el("div", { className: "idea-num", text: String(idx + 1) }),
+                  el("span", { className: "badge", text: idea.angle || state.ideaAngle })
+                ),
+                el("span", { className: "badge accent", text: idea.suggestedFramework || "PAS" })
+              ),
+              el("h3", { style: "font-size:20px", text: idea.title }),
+              el("div", { className: "quote-box" },
+                el("div", { className: "quote-label", text: "Hook Slide 1" }),
+                el("div", { style: "font-size:14.5px", text: `"${idea.hook}"` })
+              ),
+              el("div", { className: "section-sub", text: idea.impactNote || "" }),
+              el("div", { className: "card-actions" },
+                el("div", { className: "row" },
+                  el("button", { className: "btn-outline", type: "button", text: "Salin", onClick: () => copyText(copyVal, "Ide disalin.") }),
+                  el("button", { className: "btn-outline", type: "button", text: "Simpan", onClick: () => saveDraft("IDEA", idea.title, idea.angle, idea.suggestedFramework, copyVal, topic) })
+                ),
+                el("button", {
+                  className: "btn-ghost",
+                  type: "button",
+                  text: "Jadikan Naskah →",
+                  onClick: () => {
+                    document.getElementById("scriptTopic").value = `${idea.title}\nHook: ${idea.hook}`;
+                    const fw = FRAMEWORKS.find(f => String(idea.suggestedFramework).toLowerCase().includes(f.name.toLowerCase()));
+                    if (fw) { state.selectedFramework = fw; renderFrameworks(); }
+                    switchTab("script");
+                  }
+                })
+              )
+            ));
+          });
+          container.replaceChildren(...nodes);
+        } catch (err) {
+          renderError(container, err.message, handleGenerateIdeas);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      // --- Tab 2: Copywriter ---
+      async function handleGenerateScript() {
+        const topicEl = document.getElementById("scriptTopic");
+        const errEl = document.getElementById("scriptError");
+        const topic = topicEl.value.trim();
+        if (!topic) {
+          errEl.classList.add("show");
+          topicEl.focus();
+          return;
+        }
+        errEl.classList.remove("show");
+
+        const container = document.getElementById("scriptResults");
+        const btn = document.getElementById("btnGenScript");
+        btn.disabled = true;
+        renderLoading(container, `Menyusun ${state.slideCount} slide dengan framework ${state.selectedFramework.name}...`);
+        try {
+          const json = await callGeminiJson(
+            `Buatkan naskah konten dakwah carousel siap desain dalam Bahasa Indonesia.\nTopik: ${topic}\nFramework wajib: ${state.selectedFramework.name} (${state.selectedFramework.shortDesc})\nJumlah slide tepat: ${state.slideCount}\nBrand: ${state.brand.studioName} (${state.brand.accountHandle})\nGaya bahasa: ${state.scriptTone.label} (${state.scriptTone.desc})\nCTA default: ${state.brand.defaultCta}\nPastikan visualCue setiap slide 100% faceless (tanpa wajah manusia atau makhluk bernyawa).`,
+            {
+              type: "OBJECT",
+              properties: {
+                headline: { type: "STRING" },
+                framework: { type: "STRING" },
+                slides: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      slideNumber: { type: "INTEGER" },
+                      title: { type: "STRING" },
+                      body: { type: "STRING" },
+                      visualCue: { type: "STRING" }
+                    },
+                    required: ["slideNumber", "title", "body", "visualCue"]
+                  }
+                },
+                caption: { type: "STRING" },
+                hashtags: { type: "ARRAY", items: { type: "STRING" } },
+                cta: { type: "STRING" }
+              },
+              required: ["headline", "framework", "slides", "caption", "hashtags", "cta"]
+            }
+          );
+
+          const slides = json.slides || [];
+          const hashtags = json.hashtags || [];
+          const fullText = [
+            json.headline,
+            `Framework: ${json.framework}`,
+            "",
+            ...slides.flatMap(s => [`[Slide ${s.slideNumber}] ${s.title}`, s.body, `Arahan visual: ${s.visualCue}`, ""]),
+            `CTA: ${json.cta}`,
+            `Watermark: ${state.brand.accountHandle}`,
+            "",
+            "Caption:",
+            json.caption,
+            hashtags.join(" ")
+          ].join("\n").trim();
+
+          const nodes = [
+            el("div", { className: "script-banner" },
+              el("div", { style: "font-size:11px;font-weight:700;letter-spacing:0.06em;color:#F6DFAB", text: `FRAMEWORK ${(json.framework || state.selectedFramework.name).toUpperCase()}` }),
+              el("h2", { style: "font-size:24px", text: json.headline }),
+              el("div", { className: "row" },
+                el("button", { className: "btn-outline", type: "button", text: "Salin Semua", onClick: () => copyText(fullText, "Naskah & caption disalin.") }),
+                el("button", { className: "btn-outline", type: "button", text: "Bagikan", onClick: () => shareText(json.headline, fullText) }),
+                el("button", { className: "btn-outline", type: "button", text: "Simpan", onClick: () => saveDraft("SCRIPT", json.headline, state.scriptTone.label, json.framework, fullText, topic) })
+              )
+            )
+          ];
+
+          slides.forEach(s => {
+            nodes.push(el("div", { className: "card" },
+              el("div", { className: "slide-meta" },
+                el("span", { className: "badge", text: `SLIDE ${s.slideNumber} / ${slides.length}` }),
+                el("span", { text: state.brand.accountHandle })
+              ),
+              el("h3", { style: "font-size:20px", text: s.title }),
+              el("div", { style: "font-size:15px;line-height:1.6", text: s.body }),
+              el("div", { className: "quote-box", style: "display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap" },
+                el("div", { style: "flex:1;min-width:180px" },
+                  el("div", { className: "quote-label", text: "Arahan Visual Faceless" }),
+                  el("div", { className: "section-sub", text: s.visualCue })
+                ),
+                el("button", {
+                  className: "btn-ghost",
+                  type: "button",
+                  text: "Buat Visual →",
+                  onClick: () => {
+                    document.getElementById("visualConcept").value = s.visualCue;
+                    switchTab("visual");
+                  }
+                })
+              )
+            ));
+          });
+
+          nodes.push(el("div", { className: "card" },
+            el("span", { className: "badge accent", style: "align-self:flex-start", text: "CTA & Caption Siap Posting" }),
+            el("div", { style: "font-weight:700;color:var(--primary)", text: json.cta }),
+            el("div", { style: "font-size:14.5px;line-height:1.6;white-space:pre-wrap", text: json.caption }),
+            el("div", { style: "font-size:13px;color:var(--secondary);font-weight:600", text: hashtags.join(" ") }),
+            el("button", { className: "btn-outline", type: "button", text: "Salin Caption & Hashtag", onClick: () => copyText(`${json.caption}\n\n${hashtags.join(" ")}`, "Caption & hashtag disalin.") })
+          ));
+
+          container.replaceChildren(...nodes);
+        } catch (err) {
+          renderError(container, err.message, handleGenerateScript);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      // --- Tab 3: Visual Studio ---
+      async function handleGenerateVisual() {
+        const conceptEl = document.getElementById("visualConcept");
+        let concept = conceptEl.value.trim();
+        if (!concept) {
+          concept = `Komposisi ${state.visualStyle} yang tenang dan estetik dengan nuansa ${state.visualLighting}`;
+          conceptEl.value = concept;
+        }
+
+        const container = document.getElementById("visualResults");
+        const btn = document.getElementById("btnGenVisual");
+        btn.disabled = true;
+        renderLoading(container, "Meracik prompt visual faceless & negative prompt presisi...");
+        try {
+          const json = await callGeminiJson(
+            `Buatkan prompt gambar AI berbahasa Inggris berkualitas tinggi yang 100% FACELESS dan sesuai prinsip syariat (tanpa wajah, tanpa sosok manusia/hewan).\nKonsep adegan: ${concept}\nGaya visual: ${state.visualStyle}\nPencahayaan: ${state.visualLighting}\nRasio aspek: ${state.visualRatio}\nSertakan negativePrompt yang kuat dan penjelasan dalam Bahasa Indonesia.`,
+            {
+              type: "OBJECT",
+              properties: {
+                title: { type: "STRING" },
+                englishPrompt: { type: "STRING" },
+                negativePrompt: { type: "STRING" },
+                styleNotes: { type: "STRING" },
+                lightingGuide: { type: "STRING" },
+                aspectRatio: { type: "STRING" }
+              },
+              required: ["title", "englishPrompt", "negativePrompt", "styleNotes", "lightingGuide", "aspectRatio"]
+            }
+          );
+
+          const fullText = `PROMPT (EN):\n${json.englishPrompt}\n\nNEGATIVE PROMPT:\n${json.negativePrompt}\n\nRasio: ${json.aspectRatio} | Pencahayaan: ${json.lightingGuide}\nCatatan Gaya: ${json.styleNotes}`;
+          container.replaceChildren(
+            el("div", { className: "card" },
+              el("div", { className: "idea-head" },
+                el("span", { className: "badge", text: "🛡 Faceless Verified" }),
+                el("span", { className: "badge accent", text: json.aspectRatio || state.visualRatio })
+              ),
+              el("h3", { style: "font-size:21px", text: json.title }),
+              el("div", {},
+                el("div", { className: "quote-label", text: "English Prompt" }),
+                el("div", { className: "mono-box", text: json.englishPrompt })
+              ),
+              el("div", {},
+                el("div", { className: "quote-label", style: "color:var(--tertiary)", text: "Negative Prompt" }),
+                el("div", { className: "mono-box neg", text: json.negativePrompt })
+              ),
+              el("div", { className: "section-sub", text: `Pencahayaan: ${json.lightingGuide}` }),
+              el("div", { className: "section-sub", text: json.styleNotes }),
+              el("div", { className: "row" },
+                el("button", { className: "btn-outline", type: "button", style: "flex:1", text: "Salin Prompt EN", onClick: () => copyText(json.englishPrompt, "Prompt bahasa Inggris disalin.") }),
+                el("button", { className: "btn-outline", type: "button", style: "flex:1", text: "Bagikan", onClick: () => shareText(json.title, fullText) })
+              ),
+              el("button", { className: "btn-primary", type: "button", text: "Simpan Prompt ke Pustaka", onClick: () => saveDraft("VISUAL_PROMPT", json.title, state.visualStyle, json.aspectRatio, fullText, concept) })
+            )
+          );
+        } catch (err) {
+          renderError(container, err.message, handleGenerateVisual);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      // --- Tab 4: Library ---
+      function typeLabel(t) {
+        if (t === "SCRIPT") return "Narasi";
+        if (t === "VISUAL_PROMPT") return "Visual";
+        return "Ide";
+      }
+      function typeBadgeClass(t) {
+        if (t === "SCRIPT") return "badge";
+        if (t === "VISUAL_PROMPT") return "badge ter";
+        return "badge accent";
+      }
+
+      function renderLibrary() {
+        const list = document.getElementById("libraryList");
+        const q = document.getElementById("librarySearch").value.trim().toLowerCase();
+        const filtered = state.drafts.filter(d => {
+          const okType =
+            state.libraryFilter === "ALL" ||
+            (state.libraryFilter === "FAV" && d.favorite) ||
+            d.draftType === state.libraryFilter;
+          const okQuery = !q ||
+            d.title.toLowerCase().includes(q) ||
+            d.framework.toLowerCase().includes(q) ||
+            d.category.toLowerCase().includes(q);
+          return okType && okQuery;
+        });
+
+        if (filtered.length === 0) {
+          list.replaceChildren(
+            el("div", { className: "empty-card" },
+              el("div", { style: "font-size:28px", text: "🔖" }),
+              el("div", { className: "section-title", text: state.drafts.length ? "Tidak ada hasil cocok" : "Pustaka masih kosong" }),
+              el("div", { className: "section-sub", text: "Simpan ide, naskah carousel, atau prompt visual dari tab Studio agar tersimpan rapi di sini." })
+            )
+          );
+          return;
+        }
+
+        list.replaceChildren(...filtered.map(d =>
+          el("div", { className: "card", style: "cursor:pointer", onClick: () => openDraftModal(d) },
+            el("div", { className: "idea-head" },
+              el("div", { className: "row" },
+                el("span", { className: typeBadgeClass(d.draftType), text: typeLabel(d.draftType) }),
+                el("span", { className: "section-sub", text: d.framework || "" })
+              ),
+              el("button", {
+                className: "icon-btn",
+                type: "button",
+                text: d.favorite ? "♥" : "♡",
+                style: d.favorite ? "color:var(--tertiary)" : "",
+                onClick: (e) => {
+                  e.stopPropagation();
+                  d.favorite = !d.favorite;
+                  saveJson(STORAGE_KEYS.DRAFTS, state.drafts);
+                  renderLibrary();
+                }
+              })
+            ),
+            el("h3", { style: "font-size:18px", text: d.title }),
+            el("div", { className: "section-sub", style: "display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden", text: d.content }),
+            el("div", { className: "card-actions" },
+              el("span", { className: "section-sub", style: "color:var(--secondary);font-weight:600", text: d.category || "" }),
+              el("div", { className: "row" },
+                el("button", { className: "btn-outline", type: "button", text: "Salin", onClick: (e) => { e.stopPropagation(); copyText(d.content, "Draf disalin."); } }),
+                el("button", {
+                  className: "btn-danger",
+                  type: "button",
+                  text: "Hapus",
+                  onClick: (e) => {
+                    e.stopPropagation();
+                    state.drafts = state.drafts.filter(x => x.id !== d.id);
+                    saveJson(STORAGE_KEYS.DRAFTS, state.drafts);
+                    renderLibrary();
+                    showToast("Draf dihapus.");
+                  }
+                })
+              )
+            )
+          )
+        ));
+      }
+
+      function openDraftModal(d) {
+        state.activeDraft = d;
+        const dmType = document.getElementById("dmType");
+        dmType.className = typeBadgeClass(d.draftType);
+        dmType.textContent = typeLabel(d.draftType);
+        document.getElementById("dmTitle").textContent = d.title;
+        document.getElementById("dmMeta").textContent = [d.category, d.framework].filter(Boolean).join(" • ");
+        document.getElementById("dmContent").textContent = d.content;
+        openModal("draftModal");
+      }
+
+      // --- Render controls ---
+      function renderChips(containerId, items, getLabel, isSelected, onPick, cls = "chip") {
+        const box = document.getElementById(containerId);
+        box.replaceChildren(...items.map(item =>
+          el("button", {
+            className: `${cls} ${isSelected(item) ? "active" : ""}`,
+            type: "button",
+            text: getLabel(item),
+            onClick: () => onPick(item)
+          })
+        ));
+      }
+
+      function renderFrameworks() {
+        const grid = document.getElementById("frameworkGrid");
+        grid.replaceChildren(...FRAMEWORKS.map(fw =>
+          el("button", {
+            className: `fw-card ${fw.id === state.selectedFramework.id ? "active" : ""}`,
+            type: "button",
+            onClick: () => { state.selectedFramework = fw; renderFrameworks(); }
+          },
+            el("div", { className: "fw-name", text: fw.name }),
+            el("div", { className: "fw-desc", text: fw.shortDesc })
+          )
+        ));
+      }
+
+      function initControls() {
+        // Tabs
+        document.querySelectorAll(".tab-btn, .bnav-btn").forEach(btn => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        // Angles & Hijri
+        const refreshIdeaChips = () => {
+          renderChips("ideaAngles", IDEA_ANGLES, x => x, x => x === state.ideaAngle, x => { state.ideaAngle = x; refreshIdeaChips(); });
+        };
+        refreshIdeaChips();
+        renderChips("hijriMoments", HIJRI_MOMENTS, x => x, () => false, x => {
+          document.getElementById("ideaTopic").value = x;
+          document.getElementById("ideaError").classList.remove("show");
+          state.ideaAngle = "Kalender Hijriyah";
+          refreshIdeaChips();
+        }, "chip soft");
+
+        // Script controls
+        renderFrameworks();
+        const refreshSlideCounts = () => {
+          renderChips("slideCountChips", [5, 7, 10], x => `${x} Slide`, x => x === state.slideCount, x => { state.slideCount = x; refreshSlideCounts(); }, "chip accent");
+        };
+        refreshSlideCounts();
+        const refreshToneChips = () => {
+          renderChips("scriptToneChips", TONES, x => x.label, x => x.id === state.scriptTone.id, x => { state.scriptTone = x; refreshToneChips(); });
+        };
+        refreshToneChips();
+
+        // Visual controls
+        renderChips("visualPresetChips", VISUAL_PRESETS, x => x, () => false, x => {
+          document.getElementById("visualConcept").value = x;
+        }, "chip soft");
+        const refreshVisualStyles = () => {
+          renderChips("visualStyleChips", VISUAL_STYLES, x => x, x => x === state.visualStyle, x => { state.visualStyle = x; refreshVisualStyles(); });
+        };
+        refreshVisualStyles();
+        const refreshRatios = () => {
+          document.getElementById("visualRatioGrid").replaceChildren(...ASPECT_RATIOS.map(r =>
+            el("button", {
+              className: `ratio-btn ${r.id === state.visualRatio ? "active" : ""}`,
+              type: "button",
+              onClick: () => { state.visualRatio = r.id; refreshRatios(); }
+            },
+              el("strong", { text: r.id }),
+              el("span", { text: r.label })
+            )
+          ));
+        };
+        refreshRatios();
+        const refreshLights = () => {
+          renderChips("visualLightChips", LIGHTING_MOODS, x => x, x => x === state.visualLighting, x => { state.visualLighting = x; refreshLights(); }, "chip accent");
+        };
+        refreshLights();
+
+        // Library filters
+        const filters = [
+          { id: "ALL", label: "Semua" },
+          { id: "IDEA", label: "Ide" },
+          { id: "SCRIPT", label: "Narasi" },
+          { id: "VISUAL_PROMPT", label: "Visual" },
+          { id: "FAV", label: "Favorit" }
+        ];
+        const refreshLibFilters = () => {
+          renderChips("libraryFilterChips", filters, x => x.label, x => x.id === state.libraryFilter, x => {
+            state.libraryFilter = x.id;
+            refreshLibFilters();
+            renderLibrary();
+          });
+        };
+        refreshLibFilters();
+        document.getElementById("librarySearch").addEventListener("input", renderLibrary);
+
+        // Brand Kit tone dropdown
+        const bkTone = document.getElementById("bkTone");
+        bkTone.replaceChildren(...TONES.map(t => el("option", { value: t.id, text: t.label })));
+
+        // Action listeners
+        document.getElementById("ideaTopic").addEventListener("input", () => document.getElementById("ideaError").classList.remove("show"));
+        document.getElementById("scriptTopic").addEventListener("input", () => document.getElementById("scriptError").classList.remove("show"));
+        document.getElementById("btnGenIdeas").addEventListener("click", handleGenerateIdeas);
+        document.getElementById("btnGenScript").addEventListener("click", handleGenerateScript);
+        document.getElementById("btnGenVisual").addEventListener("click", handleGenerateVisual);
+
+        // Modals close
+        document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
+        document.querySelectorAll(".modal-backdrop").forEach(m => m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); }));
+
+        // API settings
+        document.getElementById("apiSettingsBtn").addEventListener("click", () => {
+          document.getElementById("apiKeyInput").value = getApiKey();
+          document.getElementById("modelSelect").value = getModel();
+          openModal("apiModal");
+        });
+        document.getElementById("btnSaveApiKey").addEventListener("click", () => {
+          localStorage.setItem(STORAGE_KEYS.API_KEY, document.getElementById("apiKeyInput").value.trim());
+          localStorage.setItem(STORAGE_KEYS.MODEL, document.getElementById("modelSelect").value);
+          updateApiStatusUI();
+          closeModal("apiModal");
+          showToast("Pengaturan API Key disimpan.");
+        });
+        document.getElementById("btnClearApiKey").addEventListener("click", () => {
+          localStorage.removeItem(STORAGE_KEYS.API_KEY);
+          document.getElementById("apiKeyInput").value = "";
+          updateApiStatusUI();
+          showToast("API Key dihapus dari browser.");
+        });
+
+        // Brand Kit editor
+        document.getElementById("btnEditBrandKit").addEventListener("click", () => {
+          document.getElementById("bkName").value = state.brand.studioName;
+          document.getElementById("bkHandle").value = state.brand.accountHandle;
+          document.getElementById("bkTagline").value = state.brand.tagline;
+          document.getElementById("bkTone").value = state.brand.defaultTone;
+          document.getElementById("bkCta").value = state.brand.defaultCta;
+          openModal("brandModal");
+        });
+        document.getElementById("btnSaveBrandKit").addEventListener("click", () => {
+          const name = document.getElementById("bkName").value.trim();
+          if (!name) return showToast("Nama studio wajib diisi.");
+          state.brand = {
+            studioName: name,
+            accountHandle: document.getElementById("bkHandle").value.trim() || "@namakonten.id",
+            tagline: document.getElementById("bkTagline").value.trim(),
+            defaultTone: document.getElementById("bkTone").value,
+            defaultCta: document.getElementById("bkCta").value.trim()
+          };
+          saveJson(STORAGE_KEYS.BRAND, state.brand);
+          const toneObj = TONES.find(t => t.id === state.brand.defaultTone);
+          if (toneObj) { state.scriptTone = toneObj; refreshToneChips(); }
+          renderBrandUI();
+          closeModal("brandModal");
+          showToast("Brand Kit diperbarui.");
+        });
+
+        // Draft modal actions
+        document.getElementById("dmCopy").addEventListener("click", () => state.activeDraft && copyText(state.activeDraft.content, "Draf disalin."));
+        document.getElementById("dmShare").addEventListener("click", () => state.activeDraft && shareText(state.activeDraft.title, state.activeDraft.content));
+        document.getElementById("dmDelete").addEventListener("click", () => {
+          if (!state.activeDraft) return;
+          state.drafts = state.drafts.filter(x => x.id !== state.activeDraft.id);
+          saveJson(STORAGE_KEYS.DRAFTS, state.drafts);
+          closeModal("draftModal");
+          renderLibrary();
+          showToast("Draf dihapus.");
+        });
+
+        // Backup export/import
+        document.getElementById("btnExportBackup").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify({ brand: state.brand, drafts: state.drafts }, null, 2)], { type: "application/json" });
+          const a = el("a", { href: URL.createObjectURL(blob), download: "dakwah-studio-backup.json" });
+          a.click();
+          URL.revokeObjectURL(a.href);
+          showToast("Backup JSON diunduh.");
+        });
+        document.getElementById("btnImportBackup").addEventListener("click", () => document.getElementById("importFileInput").click());
+        document.getElementById("importFileInput").addEventListener("change", (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (parsed.brand?.studioName) { state.brand = { ...DEFAULT_BRAND, ...parsed.brand }; saveJson(STORAGE_KEYS.BRAND, state.brand); renderBrandUI(); }
+              if (Array.isArray(parsed.drafts)) { state.drafts = parsed.drafts; saveJson(STORAGE_KEYS.DRAFTS, state.drafts); renderLibrary(); }
+              showToast("Backup berhasil diimpor.");
+            } catch {
+              showToast("File JSON tidak valid.");
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = "";
+        });
+
+        // Theme toggle
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+        if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+        document.getElementById("themeToggleBtn").addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme");
+          const next = cur === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          localStorage.setItem(STORAGE_KEYS.THEME, next);
+        });
+
+        renderBrandUI();
+        updateApiStatusUI();
+        renderLibrary();
+      }
+
+      initControls();
+    })();
+  </script>
+</body>
+</html>
